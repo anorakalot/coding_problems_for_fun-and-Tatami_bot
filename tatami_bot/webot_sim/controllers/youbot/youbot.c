@@ -518,12 +518,12 @@ static void passive_wait(double sec) {
   // passive_wait(2.0);
 // }
 
-// static void display_helper_message() {
-  // printf("\n \nControl commands:\n");
-  // printf(" Arrows:         Move the robot\n");
-  // printf(" Page Up/Down:   Rotate the robot\n");
-  // printf(" Space:          Reset\n");
-// }
+static void display_helper_message() {
+  printf("\n \nControl commands:\n");
+  printf(" Arrows:         Move the robot\n");
+  printf(" Page Up/Down:   Rotate the robot\n");
+  printf(" Space:          Reset\n");
+}
 
 //gonna need to find a way to statically allocate these later
  typedef struct {
@@ -554,19 +554,25 @@ int main(int argc, char **argv) {
 //ok so adding both of them mass 10 makes the robot turn right then go right slowly at a 90 degree angle
 //even though I wanted it to strafe left
 //oh wait it turns 90 degree to the left then strafes righ
+//wtf even with the original model it doesn't work at all (left strafe)
+//maybe it's a world parameter like the surface doesn't provide enough traction
+
 
 //control pid already built into the device wheel under the hingejoint
   wb_robot_init();
   // void wb_lidar_enable(WbDeviceTag tag, int sampling_period);
-  WbDeviceTag front_lidar = wb_robot_get_device("front_lidar");
-  WbDeviceTag back_lidar = wb_robot_get_device("back_lidar");
-  WbDeviceTag left_lidar = wb_robot_get_device("left_lidar");
-  WbDeviceTag right_lidar = wb_robot_get_device("right_lidar");
+  
+  
+  //uncomment below later
+  // WbDeviceTag front_lidar = wb_robot_get_device("front_lidar");
+  // WbDeviceTag back_lidar = wb_robot_get_device("back_lidar");
+  // WbDeviceTag left_lidar = wb_robot_get_device("left_lidar");
+  // WbDeviceTag right_lidar = wb_robot_get_device("right_lidar");
  
-  wb_lidar_enable(front_lidar,1000);
-  wb_lidar_enable(back_lidar,1000);
-  wb_lidar_enable(left_lidar,1000);
-  wb_lidar_enable(right_lidar,1000);
+  // wb_lidar_enable(front_lidar,1000);
+  // wb_lidar_enable(back_lidar,1000);
+  // wb_lidar_enable(left_lidar,1000);
+  // wb_lidar_enable(right_lidar,1000);
   
   typedef struct {
     char dir;
@@ -579,10 +585,11 @@ int main(int argc, char **argv) {
   // move_instrs[0].distance = 2;
   // move_instrs[1].dir = 'd';
   // move_instrs[1].distance = 3;
-  move_instrs[0].dir = 'l';
-  move_instrs[0].distance = 5;
-  move_instrs[1].dir = 'r';
-  move_instrs[1].distance = 4;
+
+  move_instrs[0].dir = 'r';
+  move_instrs[0].distance = 4;
+  move_instrs[1].dir = 'l';
+  move_instrs[1].distance = 5;
 
 //prev center of mass was 0,0,-0.045 //xyz
 //former mass was 22
@@ -622,206 +629,215 @@ int main(int argc, char **argv) {
   // if (argc > 1 && strcmp(argv[1], "demo") == 0)
     // automatic_behavior();
 
-  // display_helper_message();
 
-  // int pc = 0;
-  // wb_keyboard_enable(TIME_STEP);
+//recomment below later
+  display_helper_message();
+
+  int pc = 0;
+  wb_keyboard_enable(TIME_STEP);
+//recomment above later
+
+
 
   while (true) {
     step();//if time is -1 call wb_robot_cleanup to end
 
-    //ok so should put in some proto code for reading in the pattern
-    //maybe do the same thing saying direction and time? but wouldn't I want it to be more precise and 
-    //be the set distance each time
-    //maybe have it set as     
+//uncomment below while later
+    // //ok so should put in some proto code for reading in the pattern
+    // //maybe do the same thing saying direction and time? but wouldn't I want it to be more precise and 
+    // //be the set distance each time
+    // //maybe have it set as     
     
     
-    //ok so state machine is like this
+    // //ok so state machine is like this
 
-    //first read from
+    // //first read from
     
-    switch(robot_state){//actions and transitions
+    // switch(robot_state){//actions and transitions
       
-      case robot_init:
-         robot_state = read_in_movement_instructions;
-         break;
+      // case robot_init:
+         // robot_state = read_in_movement_instructions;
+         // break;
 
-      case read_in_movement_instructions:
+      // case read_in_movement_instructions:
         
-        move_instr_index += 1;
+        // move_instr_index += 1;
         
-        if (move_instr_index < move_instr_limit){
+        // if (move_instr_index < move_instr_limit){
         
-          curr_move_instr.dir = move_instrs[move_instr_index].dir;
-          curr_move_instr.distance = move_instrs[move_instr_index].distance;
-          robot_state = get_starting_lidar_distances;
-          printf("\ncurr_move_instr.dir = %c\n" , curr_move_instr.dir);
-          printf("\ncurr_move_instr.distance = %f\n", curr_move_instr.distance);
-        }
+          // curr_move_instr.dir = move_instrs[move_instr_index].dir;
+          // curr_move_instr.distance = move_instrs[move_instr_index].distance;
+          // robot_state = get_starting_lidar_distances;
+          // printf("\ncurr_move_instr.dir = %c\n" , curr_move_instr.dir);
+          // printf("\ncurr_move_instr.distance = %f\n", curr_move_instr.distance);
+        // }
         
-        else{
-          robot_state = robot_end_state;
-        }
+        // else{
+          // robot_state = robot_end_state;
+        // }
         
-        break;
+        // break;
       
-      case get_starting_lidar_distances:
-        //get_starting_robot_distance
+      // case get_starting_lidar_distances:
+        // //get_starting_robot_distance
         
-        get_lidar_distances(front_lidar,back_lidar,left_lidar,right_lidar, &starting_lidar_distances);
-        starting_lidar_distances_middle.mid_dist_front = starting_lidar_distances.dist_front[256];
-        starting_lidar_distances_middle.mid_dist_back = starting_lidar_distances.dist_back[256];
-        starting_lidar_distances_middle.mid_dist_left = starting_lidar_distances.dist_left[256];
-        starting_lidar_distances_middle.mid_dist_right = starting_lidar_distances.dist_right[256];
-        //need to figure out how to stop it from returning inf it should be in the range
+        // get_lidar_distances(front_lidar,back_lidar,left_lidar,right_lidar, &starting_lidar_distances);
+        // starting_lidar_distances_middle.mid_dist_front = starting_lidar_distances.dist_front[256];
+        // starting_lidar_distances_middle.mid_dist_back = starting_lidar_distances.dist_back[256];
+        // starting_lidar_distances_middle.mid_dist_left = starting_lidar_distances.dist_left[256];
+        // starting_lidar_distances_middle.mid_dist_right = starting_lidar_distances.dist_right[256];
+        // //need to figure out how to stop it from returning inf it should be in the range
 
-        robot_state = do_movement;
-        break;
+        // robot_state = do_movement;
+        // break;
 
-      case get_lidar_distances_during_movement:
+      // case get_lidar_distances_during_movement:
         
-        //default to go back into do_movement after this switch case is done
-        robot_state = do_movement;
+        // //default to go back into do_movement after this switch case is done
+        // robot_state = do_movement;
                 
-        //check if it's more than the movement instruction current index
-        get_lidar_distances(front_lidar,back_lidar,left_lidar,right_lidar, &curr_lidar_distances);
+        // //check if it's more than the movement instruction current index
+        // get_lidar_distances(front_lidar,back_lidar,left_lidar,right_lidar, &curr_lidar_distances);
         
-        //printf("\ncurr_lidar_distances.dist_front[256] %f\n",curr_lidar_distances.dist_front[256]);
-        //printf("\nstarting_lidar_distances_middle.mid_dist_front  %f\n",starting_lidar_distances_middle.mid_dist_front);
+        // //printf("\ncurr_lidar_distances.dist_front[256] %f\n",curr_lidar_distances.dist_front[256]);
+        // //printf("\nstarting_lidar_distances_middle.mid_dist_front  %f\n",starting_lidar_distances_middle.mid_dist_front);
         // printf("\ncurr_move_instr.distance %f\n",curr_move_instr.distance);
         
         // printf("- result %f",starting_lidar_distances_middle.mid_dist_front - curr_lidar_distances.dist_front[256]);
         
-        //need to change starting_lidar)dsitacnes to a different statically allocated part of memory 
-        //right now get_lidar_distances overwrites it
+        // //need to change starting_lidar)dsitacnes to a different statically allocated part of memory 
+        // //right now get_lidar_distances overwrites it
         
-        //only need to check the current dir lidar distance
-        switch(curr_move_instr.dir){
-            case 'u':
-              if(starting_lidar_distances_middle.mid_dist_front - curr_lidar_distances.dist_front[256]  >=
-                curr_move_instr.distance){
-                robot_state = stop_movement;
-              }
+        // //only need to check the current dir lidar distance
+        // switch(curr_move_instr.dir){
+            // case 'u':
+              // if(starting_lidar_distances_middle.mid_dist_front - curr_lidar_distances.dist_front[256]  >=
+                // curr_move_instr.distance){
+                // robot_state = stop_movement;
+              // }
 
-              break;
-            case 'd':
-              if(starting_lidar_distances_middle.mid_dist_back - curr_lidar_distances.dist_back[256]  >=
-                curr_move_instr.distance){
-                robot_state = stop_movement;
-              }
+              // break;
+            // case 'd':
+              // if(starting_lidar_distances_middle.mid_dist_back - curr_lidar_distances.dist_back[256]  >=
+                // curr_move_instr.distance){
+                // robot_state = stop_movement;
+              // }
             
-              break;
-            case 'l':
-              if(starting_lidar_distances_middle.mid_dist_left - curr_lidar_distances.dist_left[256]  >=
-                curr_move_instr.distance){
-                robot_state = stop_movement;
-              }
-              break;
-            case 'r':
-              if(starting_lidar_distances_middle.mid_dist_right - curr_lidar_distances.dist_right[256]  >=
-                curr_move_instr.distance){
-                robot_state = stop_movement;
-              }
-              break;
-          }     
+              // break;
+            // case 'l':
+              // if(starting_lidar_distances_middle.mid_dist_left - curr_lidar_distances.dist_left[256]  >=
+                // curr_move_instr.distance){
+                // robot_state = stop_movement;
+              // }
+              // break;
+            // case 'r':
+              // if(starting_lidar_distances_middle.mid_dist_right - curr_lidar_distances.dist_right[256]  >=
+                // curr_move_instr.distance){
+                // robot_state = stop_movement;
+              // }
+              // break;
+          // }     
         
         
-        break;
+        // break;
 
-      case do_movement:
+      // case do_movement:
       
       
-      //need to redesign how to move, maybe move continously at a set speed
-      //
-          switch(curr_move_instr.dir){
-            case 'u':
-              printf("going forward");
-              base_forwards();
-              break;
-            case 'd':
-             printf("going down");
-             base_backwards();
-              break;
-            case 'l':
-              printf("going left");
-              base_strafe_left();
-              break;
-            case 'r':
-              printf("going right");
-              base_strafe_right();
-              break;
-          }
+      // //need to redesign how to move, maybe move continously at a set speed
+      // //
+          // switch(curr_move_instr.dir){
+            // case 'u':
+              // printf("going forward");
+              // base_forwards();
+              // break;
+            // case 'd':
+             // printf("going down");
+             // base_backwards();
+              // break;
+            // case 'l':
+              // printf("going left");
+              // base_strafe_left();
+              // //base_strafe_left_increment();
+              // break;
+            // case 'r':
+              // printf("going right");
+              // base_strafe_right();
+              // break;
+          // }
           
           
-          robot_state = get_lidar_distances_during_movement;
-          break;
+          // robot_state = get_lidar_distances_during_movement;
+          // break;
 
-      case stop_movement:
-          base_reset();
-          robot_state = read_in_movement_instructions;
-          break;
-      case robot_end_state:
-          robot_state = robot_end_state;
-          printf("robot is done");
-          break;
-      default:
-          robot_state = robot_init;
-          break;
-   }
+      // case stop_movement:
+          // base_reset();
+          // robot_state = read_in_movement_instructions;
+          // break;
+      // case robot_end_state:
+          // robot_state = robot_end_state;
+          // printf("robot is done");
+          // break;
+      // default:
+          // robot_state = robot_init;
+          // break;
+   // }
 
 	
     
-    // int c = wb_keyboard_get_key();
-    // if ((c >= 0) && c != pc) {
-      // switch (c) {
-        // case WB_KEYBOARD_UP:
-          // base_forwards_increment();
-          // break;
-        // case WB_KEYBOARD_DOWN:
-          // base_backwards_increment();
-          // break;
-        // case WB_KEYBOARD_LEFT:
-          // base_strafe_left_increment();
-          // break;
-        // case WB_KEYBOARD_RIGHT:
-          // base_strafe_right_increment();
-          // break;
-        // case WB_KEYBOARD_PAGEUP:
-          // base_turn_left_increment();
-          // break;
-        // case WB_KEYBOARD_PAGEDOWN:
-          // base_turn_right_increment();
-          // break;
-        // case WB_KEYBOARD_END:
-        // case ' ':
-          // printf("Reset\n");
-          // base_reset();
-          // break;
-        // case '+':
-        // case 388:
-        // case 65585:
-          // break;
-        // case '-':
-        // case 390:
-          // break;
-        // case 332:
-        // case WB_KEYBOARD_UP | WB_KEYBOARD_SHIFT:
-          // break;
-        // case 326:
-        // case WB_KEYBOARD_DOWN | WB_KEYBOARD_SHIFT:
-          // break;
-        // case 330:
-        // case WB_KEYBOARD_RIGHT | WB_KEYBOARD_SHIFT:
-          // break;
-        // case 328:
-        // case WB_KEYBOARD_LEFT | WB_KEYBOARD_SHIFT:
-          // break;
-        // default:
-          // fprintf(stderr, "Wrong keyboard input\n");
-          // break;
-      // }
-    // }
-    // pc = c;
+    int c = wb_keyboard_get_key();
+    if ((c >= 0) && c != pc) {
+      switch (c) {
+        case WB_KEYBOARD_UP:
+          base_forwards_increment();
+          break;
+        case WB_KEYBOARD_DOWN:
+          base_backwards_increment();
+          break;
+        case WB_KEYBOARD_LEFT:
+          base_strafe_left_increment();
+          break;
+        case WB_KEYBOARD_RIGHT:
+          base_strafe_right_increment();
+          break;
+        case WB_KEYBOARD_PAGEUP:
+          base_turn_left_increment();
+          break;
+        case WB_KEYBOARD_PAGEDOWN:
+          base_turn_right_increment();
+          break;
+        case WB_KEYBOARD_END:
+        case ' ':
+          printf("Reset\n");
+          base_reset();
+          break;
+        case '+':
+        case 388:
+        case 65585:
+          break;
+        case '-':
+        case 390:
+          break;
+        case 332:
+        case WB_KEYBOARD_UP | WB_KEYBOARD_SHIFT:
+          break;
+        case 326:
+        case WB_KEYBOARD_DOWN | WB_KEYBOARD_SHIFT:
+          break;
+        case 330:
+        case WB_KEYBOARD_RIGHT | WB_KEYBOARD_SHIFT:
+          break;
+        case 328:
+        case WB_KEYBOARD_LEFT | WB_KEYBOARD_SHIFT:
+          break;
+        default:
+          fprintf(stderr, "Wrong keyboard input\n");
+          break;
+      }
+    }
+    pc = c;
+    
+    
   }//end of while true loop
 
   wb_robot_cleanup();

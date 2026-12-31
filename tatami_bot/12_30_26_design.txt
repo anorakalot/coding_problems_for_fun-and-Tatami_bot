@@ -1,0 +1,9 @@
+ok so it's gonna be a 4 wheeled (mecanum wheel) robot
+
+
+chassis/ kits that look good to buy later on
+
+https://www.robotshop.com/products/hiwonder-hiwonder-large-metal-4wd-vehicle-chassis-arduino-raspberry-pi-ros-robot-with-12v-encoder-geared-motor?qd=v1.9T4yvoc-DF6-xS0pBvfFpw.us-en.1798694296.26.31f3f5b85dcf0c65.xz8xs8vkCLoWj_PQ7IOrxjoZDpGODS5o68IOn-bm2MA~a1.18.product.a8b1ebbf-00e7-4d9c-a31e-58414d22343e.search.f2zGmFp_Zj1cEBvgwYAJOQ
+
+
+gonna use fabtino bot on webots to emulate since it seems the closest to what I want
