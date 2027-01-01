@@ -1,0 +1,820 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+
+WorldInfo {
+  basicTimeStep 10
+  optimalThreadCount 3
+}
+Viewpoint {
+  orientation 0.046279095417850455 0.9988237087491232 0.01447218601153859 1.1759784554514572
+  position -3.364470054609022 -0.20062380220853632 6.219129911647148
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Solid {
+  translation -0.43 0 0
+  children [
+    Solid {
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/chequered_parquetry_base_color.jpg"
+              ]
+            }
+            roughness 1
+            roughnessMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/chequered_parquetry_roughness.jpg"
+              ]
+            }
+            metalness 0
+            normalMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/chequered_parquetry_normal.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/chequered_parquetry_occlusion.jpg"
+              ]
+            }
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -5 -5 0
+                5 -5 0
+                -5 5 0
+                5 5 0
+              ]
+            }
+            texCoord TextureCoordinate {
+              point [
+                0 0
+                20 0
+                0 20
+                20 20
+              ]
+            }
+            coordIndex [
+              2, 0, 1, 3, -1
+            ]
+            texCoordIndex [
+              2, 0, 1, 3, -1
+            ]
+          }
+        }
+      ]
+      name "floor"
+      model "floor"
+      boundingObject Plane {
+        size 10 10
+      }
+      locked TRUE
+    }
+    Solid {
+      translation 5.005 0 0.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_base_color.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_roughness.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_normal.jpg"
+              ]
+            }
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -0.005 5 0.25
+                0.005 5 0.25
+                0.005 5 -0.25
+                -0.005 5 -0.25
+                -0.005 -5 -0.25
+                0.005 -5 -0.25
+                0.005 -5 0.25
+                -0.005 -5 0.25
+                -0.005 -5 0.25
+                0.005 -5 0.25
+                0.005 5 0.25
+                -0.005 5 0.25
+                0.005 -5 -0.25
+                -0.005 -5 -0.25
+                -0.005 5 -0.25
+                0.005 5 -0.25
+                -0.005 -5 -0.25
+                -0.005 -5 0.25
+                -0.005 5 0.25
+                -0.005 5 -0.25
+                0.005 -5 0.25
+                0.005 -5 -0.25
+                0.005 5 -0.25
+                0.005 5 0.25
+              ]
+            }
+            texCoord TextureCoordinate {
+              point [
+                0.001 0.05
+                0 0.05
+                0 0
+                0.001 0
+                0 0
+                0.001 0
+                0.001 0.05
+                0 0.05
+                0 0.001
+                0 0
+                1 0
+                1 0.001
+                0 0.001
+                0 0
+                1 0
+                1 0.001
+                1 0
+                1 0.05
+                0 0.05
+                0 0
+                0 0.05
+                0 0
+                1 0
+                1 0.05
+              ]
+            }
+            coordIndex [
+              0, 1, 2, 3, -1, 4, 5, 6, 7, -1, 8, 9, 10, 11, -1, 12, 13, 14, 15, -1, 16, 17, 18, 19, -1, 20, 21, 22, 23, -1
+            ]
+            creaseAngle 1.5
+          }
+        }
+      ]
+      name "wall"
+      model "box"
+      boundingObject Box {
+        size 0.01 10 0.5
+      }
+    }
+    Solid {
+      translation -5.005 0 0.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_base_color.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_roughness.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_normal.jpg"
+              ]
+            }
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -0.005 5 0.25
+                0.005 5 0.25
+                0.005 5 -0.25
+                -0.005 5 -0.25
+                -0.005 -5 -0.25
+                0.005 -5 -0.25
+                0.005 -5 0.25
+                -0.005 -5 0.25
+                -0.005 -5 0.25
+                0.005 -5 0.25
+                0.005 5 0.25
+                -0.005 5 0.25
+                0.005 -5 -0.25
+                -0.005 -5 -0.25
+                -0.005 5 -0.25
+                0.005 5 -0.25
+                -0.005 -5 -0.25
+                -0.005 -5 0.25
+                -0.005 5 0.25
+                -0.005 5 -0.25
+                0.005 -5 0.25
+                0.005 -5 -0.25
+                0.005 5 -0.25
+                0.005 5 0.25
+              ]
+            }
+            texCoord TextureCoordinate {
+              point [
+                0.001 0.05
+                0 0.05
+                0 0
+                0.001 0
+                0 0
+                0.001 0
+                0.001 0.05
+                0 0.05
+                0 0.001
+                0 0
+                1 0
+                1 0.001
+                0 0.001
+                0 0
+                1 0
+                1 0.001
+                1 0
+                1 0.05
+                0 0.05
+                0 0
+                0 0.05
+                0 0
+                1 0
+                1 0.05
+              ]
+            }
+            coordIndex [
+              0, 1, 2, 3, -1, 4, 5, 6, 7, -1, 8, 9, 10, 11, -1, 12, 13, 14, 15, -1, 16, 17, 18, 19, -1, 20, 21, 22, 23, -1
+            ]
+            creaseAngle 1.5
+          }
+        }
+      ]
+      name "wall#2"
+      model "box"
+      boundingObject Box {
+        size 0.01 10 0.5
+      }
+    }
+    Solid {
+      translation 0 5.005 0.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_base_color.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_roughness.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_normal.jpg"
+              ]
+            }
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -5.01 0.005 0.25
+                5.01 0.005 0.25
+                5.01 0.005 -0.25
+                -5.01 0.005 -0.25
+                -5.01 -0.005 -0.25
+                5.01 -0.005 -0.25
+                5.01 -0.005 0.25
+                -5.01 -0.005 0.25
+                -5.01 -0.005 0.25
+                5.01 -0.005 0.25
+                5.01 0.005 0.25
+                -5.01 0.005 0.25
+                5.01 -0.005 -0.25
+                -5.01 -0.005 -0.25
+                -5.01 0.005 -0.25
+                5.01 0.005 -0.25
+                -5.01 -0.005 -0.25
+                -5.01 -0.005 0.25
+                -5.01 0.005 0.25
+                -5.01 0.005 -0.25
+                5.01 -0.005 0.25
+                5.01 -0.005 -0.25
+                5.01 0.005 -0.25
+                5.01 0.005 0.25
+              ]
+            }
+            texCoord TextureCoordinate {
+              point [
+                1 0.0499001996007984
+                0 0.0499001996007984
+                0 0
+                1 0
+                0 0
+                1 0
+                1 0.0499001996007984
+                0 0.0499001996007984
+                0 1
+                0 0
+                0.0009980039920159682 0
+                0.0009980039920159682 1
+                0 1
+                0 0
+                0.0009980039920159682 0
+                0.0009980039920159682 1
+                0.0009980039920159682 0
+                0.0009980039920159682 0.0499001996007984
+                0 0.0499001996007984
+                0 0
+                0 0.0499001996007984
+                0 0
+                0.0009980039920159682 0
+                0.0009980039920159682 0.0499001996007984
+              ]
+            }
+            coordIndex [
+              0, 1, 2, 3, -1, 4, 5, 6, 7, -1, 8, 9, 10, 11, -1, 12, 13, 14, 15, -1, 16, 17, 18, 19, -1, 20, 21, 22, 23, -1
+            ]
+            creaseAngle 1.5
+          }
+        }
+      ]
+      name "wall#3"
+      model "box"
+      boundingObject Box {
+        size 10.02 0.01 0.5
+      }
+    }
+    Solid {
+      translation 0 -5.005 0.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_base_color.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_roughness.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/brushed_aluminium/brushed_aluminium_normal.jpg"
+              ]
+            }
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -5.01 0.005 0.25
+                5.01 0.005 0.25
+                5.01 0.005 -0.25
+                -5.01 0.005 -0.25
+                -5.01 -0.005 -0.25
+                5.01 -0.005 -0.25
+                5.01 -0.005 0.25
+                -5.01 -0.005 0.25
+                -5.01 -0.005 0.25
+                5.01 -0.005 0.25
+                5.01 0.005 0.25
+                -5.01 0.005 0.25
+                5.01 -0.005 -0.25
+                -5.01 -0.005 -0.25
+                -5.01 0.005 -0.25
+                5.01 0.005 -0.25
+                -5.01 -0.005 -0.25
+                -5.01 -0.005 0.25
+                -5.01 0.005 0.25
+                -5.01 0.005 -0.25
+                5.01 -0.005 0.25
+                5.01 -0.005 -0.25
+                5.01 0.005 -0.25
+                5.01 0.005 0.25
+              ]
+            }
+            texCoord TextureCoordinate {
+              point [
+                1 0.0499001996007984
+                0 0.0499001996007984
+                0 0
+                1 0
+                0 0
+                1 0
+                1 0.0499001996007984
+                0 0.0499001996007984
+                0 1
+                0 0
+                0.0009980039920159682 0
+                0.0009980039920159682 1
+                0 1
+                0 0
+                0.0009980039920159682 0
+                0.0009980039920159682 1
+                0.0009980039920159682 0
+                0.0009980039920159682 0.0499001996007984
+                0 0.0499001996007984
+                0 0
+                0 0.0499001996007984
+                0 0
+                0.0009980039920159682 0
+                0.0009980039920159682 0.0499001996007984
+              ]
+            }
+            coordIndex [
+              0, 1, 2, 3, -1, 4, 5, 6, 7, -1, 8, 9, 10, 11, -1, 12, 13, 14, 15, -1, 16, 17, 18, 19, -1, 20, 21, 22, 23, -1
+            ]
+            creaseAngle 1.5
+          }
+        }
+      ]
+      name "wall#4"
+      model "box"
+      boundingObject Box {
+        size 10.02 0.01 0.5
+      }
+    }
+  ]
+  name "rectangle arena"
+  model "rectangle arena"
+}
+Robot {
+  translation -1.07 0 0.0613
+  children [
+    Lidar {
+      translation -0.27 0.00999945 0
+      rotation 0 0 1 3.14159
+      name "back_lidar"
+      numberOfLayers 1
+      minRange 0.03
+      maxRange 15
+    }
+    Lidar {
+      translation -1.01962e-08 -0.15 0
+      rotation 0 0 1 -1.5707953071795862
+      name "right_lidar"
+      numberOfLayers 1
+      minRange 0.03
+      maxRange 15
+    }
+    Lidar {
+      translation 0 0.15 0
+      rotation 0 0 1 1.5708
+      name "left_lidar"
+      numberOfLayers 1
+      minRange 0.03
+      maxRange 15
+    }
+    Lidar {
+      translation 0.27 0.00999999 0
+      rotation 0 0 1 1.01503e-06
+      name "front_lidar"
+      numberOfLayers 1
+      minRange 0.03
+      maxRange 15
+    }
+    Group {
+      children [
+        Shape {
+          appearance DEF LIGHT_GRAY PBRAppearance {
+            baseColor 0.78 0.78 0.78
+            roughness 0.1
+            metalness 0.3
+          }
+          geometry Mesh {
+            url [
+              "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/rec/fabtino/protos/meshes/base_central.dae"
+            ]
+          }
+        }
+        Shape {
+          appearance DEF DARK_GRAY PBRAppearance {
+            baseColor 0.43 0.43 0.43
+            roughness 0.1
+            metalness 0.3
+          }
+          geometry Mesh {
+            url [
+              "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/rec/fabtino/protos/meshes/base.dae"
+            ]
+          }
+        }
+      ]
+    }
+    DEF front_right_wheel_joint HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0.285061 -0.235818 0.035257
+      }
+      device [
+        DEF front_right_wheel_joint RotationalMotor {
+          name "front_right_wheel_joint"
+          maxVelocity 100
+          maxTorque 100
+        }
+        PositionSensor {
+          name "wheel1sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.285061 -0.235818 0.035257
+        rotation 0 1 0 0
+        children [
+          DEF WHEEL_FR Group {
+            children [
+              Shape {
+                appearance DEF WHEEL_APPEARANCE PBRAppearance {
+                  baseColor 0.49 0.49 0.49
+                  roughness 0.3
+                  metalness 0.2
+                }
+                geometry DEF WHEEL_RIGHT Mesh {
+                  url [
+                    "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/rec/fabtino/protos/meshes/wheel1.dae"
+                  ]
+                }
+              }
+              Shape {
+                appearance DEF ROLLERS_APPEARANCE PBRAppearance {
+                  baseColor 0.24 0.24 0.24
+                  roughness 0.9
+                  metalness 0
+                }
+                geometry DEF ROLLERS_RIGHT Mesh {
+                  url [
+                    "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/rec/fabtino/protos/meshes/rollers1.dae"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+        name "wheel1"
+        contactMaterial "InteriorWheelMat"
+        boundingObject Pose {
+          translation 0 -0.0172 0
+          rotation 1 0 0 1.5708
+          children [
+            DEF BO_WHEEL Cylinder {
+              height 0.07
+              radius 0.1
+            }
+          ]
+        }
+        physics DEF PHYSICS_WHEEL Physics {
+        }
+      }
+    }
+    DEF back_right_wheel_joint HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor -0.284897 -0.238057 0.03513
+      }
+      device [
+        DEF back_right_wheel_joint RotationalMotor {
+          name "back_right_wheel_joint"
+          maxVelocity 100
+          maxTorque 100
+        }
+        PositionSensor {
+          name "wheel3sensor"
+        }
+      ]
+      endPoint Solid {
+        translation -0.284897 -0.238057 0.03513
+        rotation 0 1 0 0
+        children [
+          DEF WHEEL_BR Group {
+            children [
+              Shape {
+                appearance USE WHEEL_APPEARANCE
+                geometry DEF WHEEL_LEFT Mesh {
+                  url [
+                    "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/rec/fabtino/protos/meshes/wheel2.dae"
+                  ]
+                }
+              }
+              Shape {
+                appearance USE ROLLERS_APPEARANCE
+                geometry DEF ROLLERS_LEFT Mesh {
+                  url [
+                    "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/rec/fabtino/protos/meshes/rollers2.dae"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+        name "wheel3"
+        contactMaterial "ExteriorWheelMat"
+        boundingObject Pose {
+          translation 0 -0.015 0
+          rotation 1 0 0 1.5708
+          children [
+            USE BO_WHEEL
+          ]
+        }
+        physics USE PHYSICS_WHEEL
+      }
+    }
+    DEF front_left_wheel_joint HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0.284897 0.238057 0.03513
+      }
+      device [
+        DEF front_left_wheel_joint RotationalMotor {
+          name "front_left_wheel_joint"
+          maxVelocity 100
+          maxTorque 100
+        }
+        PositionSensor {
+          name "wheel2sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.284897 0.238057 0.03513
+        rotation 0 1 0 0
+        children [
+          DEF WHEEL_FL Pose {
+            rotation 0 0 1 3.141592653589793
+            children [
+              Shape {
+                appearance USE ROLLERS_APPEARANCE
+                geometry USE ROLLERS_LEFT
+              }
+              Shape {
+                appearance USE WHEEL_APPEARANCE
+                geometry USE WHEEL_LEFT
+              }
+            ]
+          }
+        ]
+        name "wheel2"
+        contactMaterial "ExteriorWheelMat"
+        boundingObject Pose {
+          translation 0 0.015 0
+          rotation 1 0 0 1.5708
+          children [
+            USE BO_WHEEL
+          ]
+        }
+        physics USE PHYSICS_WHEEL
+      }
+    }
+    DEF back_left_wheel_joint HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor -0.285061 0.235818 0.035257
+      }
+      device [
+        DEF back_left_wheel_joint RotationalMotor {
+          name "back_left_wheel_joint"
+          maxVelocity 100
+          maxTorque 100
+        }
+        PositionSensor {
+          name "wheel4_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation -0.285061 0.235818 0.035257
+        rotation 0 1 0 0
+        children [
+          DEF WHEEL_BL Pose {
+            rotation 0 0 1 3.141592653589793
+            children [
+              Shape {
+                appearance USE WHEEL_APPEARANCE
+                geometry USE WHEEL_RIGHT
+              }
+              Shape {
+                appearance USE ROLLERS_APPEARANCE
+                geometry USE ROLLERS_RIGHT
+              }
+            ]
+          }
+        ]
+        name "wheel4"
+        contactMaterial "InteriorWheelMat"
+        boundingObject Pose {
+          translation 0 0.0172 0
+          rotation 1 0 0 1.5708
+          children [
+            USE BO_WHEEL
+          ]
+        }
+        physics USE PHYSICS_WHEEL
+      }
+    }
+    DEF IMU Pose {
+      children [
+        Accelerometer {
+          lookupTable [
+            -100 -100 -0.002
+            100 100 0.002
+          ]
+        }
+        Gyro {
+          lookupTable [
+            -100 -100 -0.002
+            100 100 0.002
+          ]
+        }
+        Compass {
+          lookupTable [
+            -1 -1 -0.2
+            1 1 0.2
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.145
+    }
+    Pose {
+      translation 0.365 0 0.161
+    }
+    Pose {
+      translation -0.365 0 0.161
+      rotation 0 0 1 3.14159
+    }
+  ]
+  name "Fabtino"
+  boundingObject Group {
+    children [
+      DEF FRAME_CENTER Pose {
+        translation 0 0 -0.0115
+        children [
+          Box {
+            size 0.726 0.63 0.031
+          }
+        ]
+      }
+      DEF FRAME_SIDES Pose {
+        translation 0 0 -0.0115
+        children [
+          Box {
+            size 0.87 0.486 0.031
+          }
+        ]
+      }
+      DEF FRAME_CORNER_FL Pose {
+        translation 0.363 0.243 -0.0115
+        children [
+          DEF FRAME_CORNER_CYLINDER Cylinder {
+            height 0.031
+            radius 0.072
+          }
+        ]
+      }
+      DEF FRAME_CORNER_FR Pose {
+        translation -0.363 0.243 -0.0115
+        children [
+          USE FRAME_CORNER_CYLINDER
+        ]
+      }
+      DEF FRAME_CORNER_BL Pose {
+        translation 0.363 -0.243 -0.0115
+        children [
+          USE FRAME_CORNER_CYLINDER
+        ]
+      }
+      DEF FRAME_CORNER_BR Pose {
+        translation -0.363 -0.243 -0.0115
+        children [
+          USE FRAME_CORNER_CYLINDER
+        ]
+      }
+      Pose {
+        translation 0 0 0.062
+        children [
+          Box {
+            size 0.343 0.603 0.167
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.062
+        children [
+          Box {
+            size 0.843 0.423 0.167
+          }
+        ]
+      }
+    ]
+  }
+  physics Physics {
+    density -1
+    mass 30
+  }
+  controller "keyboard_control"
+}
